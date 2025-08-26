@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Loader from '@/components/Loader';
+import NegativeCursor from '@/components/CustomCursor';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -10,6 +13,11 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const majesty = localFont({
+  src: "../public/fonts/majesty.woff",
+  variable: "--font-majesty",
 });
 
 export const metadata: Metadata = {
@@ -24,9 +32,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${majesty.variable} antialiased`}
+      >
+       
+        <NegativeCursor />
+        <main>{children}</main>
+
       </body>
     </html>
   );
 }
+
