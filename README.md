@@ -5,7 +5,7 @@
 ### Setup Steps
 1. Clone the repo:
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/riyasisodiya2486/eson.git
    cd eson
    ```
 
@@ -18,7 +18,7 @@
    ```bash
    npm run dev
    ```
-   Project will be available at [http://localhost:3000]
+   
 
 ### Notes
 - Create a `.env.local` file if environment variables are needed.  
